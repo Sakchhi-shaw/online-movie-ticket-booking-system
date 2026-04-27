@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Online Movie Ticket Booking</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  /* Reset */
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  /* Animate a gentle fading background with smooth color shifting */
+  @keyframes backgroundFade {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Animated gradient background */
+    background: linear-gradient(270deg, #1f2739, #3e4c6d, #6a85b6, #1f2739);
+    background-size: 800% 800%;
+    animation: backgroundFade 30s ease infinite;
+    color: #f0f2f5;
+    overflow: hidden;
+  }
+
+  /* Container with glassmorphism + subtle fade/slide animation */
+  .container {
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-radius: 24px;
+    box-shadow:
+      0 12px 40px rgba(0, 0, 0, 0.5),
+      inset 0 0 60px rgba(255, 255, 255, 0.1);
+    padding: 60px 70px;
+    max-width: 600px;
+    width: 90%;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(40px);
+    animation: fadeSlideUp 1.2s ease forwards;
+  }
+
+  @keyframes fadeSlideUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Heading with subtle golden glow animation */
+  h1 {
+    font-weight: 700;
+    font-size: 3rem;
+    margin-bottom: 16px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #f0e68c;
+    animation: glowPulse 4s ease-in-out infinite alternate;
+  }
+
+  @keyframes glowPulse {
+    0% {
+      text-shadow:
+        0 0 8px rgba(240, 230, 140, 0.6),
+        0 0 20px rgba(240, 230, 140, 0.4);
+    }
+    100% {
+      text-shadow:
+        0 0 20px rgba(240, 230, 140, 1),
+        0 0 40px rgba(240, 230, 140, 0.6);
+    }
+  }
+
+  /* Subtitle fade in slightly delayed */
+  p {
+    font-weight: 500;
+    font-size: 1.25rem;
+    color: #d3d3d3cc;
+    margin-bottom: 40px;
+    letter-spacing: 0.06em;
+    opacity: 0;
+    transform: translateY(15px);
+    animation: fadeSlideUp 1.2s ease forwards;
+    animation-delay: 0.4s;
+    animation-fill-mode: forwards;
+  }
+
+  /* Nav container */
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 26px;
+  }
+
+  /* Buttons with smooth fade & scale on hover */
+  .nav a {
+    position: relative;
+    display: inline-block;
+    padding: 14px 38px;
+    font-weight: 600;
+    font-size: 1.05rem;
+    letter-spacing: 0.07em;
+    text-decoration: none;
+    color: #f0e68c;
+    background: transparent;
+    border: 2.5px solid #f0e68c;
+    border-radius: 32px;
+    cursor: pointer;
+    transition:
+      color 0.4s ease,
+      background-color 0.4s ease,
+      box-shadow 0.4s ease,
+      transform 0.3s ease;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  /* Hover effect with gentle background fill and slight scale */
+  .nav a:hover {
+    color: #1f2739;
+    background-color: #f0e68c;
+    box-shadow:
+      0 6px 24px rgba(240, 230, 140, 0.7),
+      0 12px 48px rgba(240, 230, 140, 0.4);
+    transform: scale(1.07);
+  }
+
+  /* Focus outline for accessibility */
+  .nav a:focus-visible {
+    outline: none;
+    box-shadow:
+      0 0 0 3px #f0e68c,
+      0 6px 24px rgba(240, 230, 140, 0.8);
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 500px) {
+    .container {
+      padding: 40px 30px;
+    }
+    h1 {
+      font-size: 2.4rem;
+    }
+    p {
+      font-size: 1rem;
+    }
+    .nav a {
+      padding: 12px 30px;
+      font-size: 1rem;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="container" role="main" aria-label="Navigation options">
+    <h1>Welcome Flick Verse</h1>
+    <p>Select an option below:</p>
+
+    <nav class="nav" aria-label="Main navigation">
+        <a href="Register.jsp">
+            Register
+        </a>
+        <a href="login.jsp">Login</a>
+        <a href="Mybooking.jsp">Bookings
+        </a>
+      <a href="viewmovie.jsp">View Movie
+</a>
+
+        <a href="logout.jsp">Logout
+        </a>
+        <a href="adminLogin.jsp">Admin View</a>
+
+    </nav>
+  </div>
+</body>
+</html>
